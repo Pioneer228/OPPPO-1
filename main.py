@@ -13,18 +13,22 @@ class OfficeEquipment(ABC):
     """Abstract base class for all office equipment objects."""
 
     def __init__(self, price: int, manufacturer: str):
+        """Initialize common office equipment attributes."""
+
         self.price = price
         self.manufacturer = manufacturer
 
     @abstractmethod
     def info(self) -> str:
-        pass
+        """Return string representation of the equipment."""
 
 
 class Mouse(OfficeEquipment):
     """Mouse device."""
 
     def __init__(self, price, manufacturer, mouse_type, buttons):
+        """Initialize mouse parameters."""
+
         super().__init__(price, manufacturer)
         self.mouse_type = mouse_type
         self.buttons = buttons
@@ -38,6 +42,8 @@ class Keyboard(OfficeEquipment):
     """Keyboard device."""
 
     def __init__(self, price, manufacturer, keyboard_type, connector):
+        """Initialize keyboard parameters."""
+
         super().__init__(price, manufacturer)
         self.keyboard_type = keyboard_type
         self.connector = connector
@@ -51,6 +57,8 @@ class Monitor(OfficeEquipment):
     """Monitor device."""
 
     def __init__(self, price, manufacturer, width, height):
+        """Initialize monitor parameters."""
+
         super().__init__(price, manufacturer)
         self.width = width
         self.height = height
@@ -64,23 +72,32 @@ class Container:
     """Container for storing office equipment objects."""
 
     def __init__(self):
+        """Create empty container."""
+
         self.items = []
 
     def add(self, item):
+        """Add new item to the container."""
+
         self.items.append(item)
 
     def remove(self, condition):
+        """Remove items that satisfy given condition."""
+
         self.items = [item for item in self.items if not condition(item)]
 
     def print_all(self):
+        """Print all items stored in the container."""
+
         if not self.items:
             print("Container is empty")
         for item in self.items:
             print(item.info())
 
 
-# ---------- Парсер условий ----------
 def parse_condition(condition_str):
+    """Parse condition string and return predicate function."""
+
     field, operator, value = condition_str.split()
 
     def condition(obj):
@@ -97,8 +114,9 @@ def parse_condition(condition_str):
     return condition
 
 
-# ---------- Парсер ADD ----------
 def parse_add(parts):
+    """Parse ADD command and create equipment object."""
+
     obj_type = parts[1]
     data = {}
 
@@ -133,8 +151,9 @@ def parse_add(parts):
     raise ValueError("Unknown equipment type")
 
 
-# ---------- Обработка файла ----------
 def process_file(filename):
+    """Read file and process ADD, REM and PRINT commands."""
+
     container = Container()
 
     with open(filename, "r", encoding="utf-8") as file:
@@ -157,6 +176,5 @@ def process_file(filename):
                 container.print_all()
 
 
-# ---------- Точка входа ----------
 if __name__ == "__main__":
     process_file("input.txt")
