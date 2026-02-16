@@ -9,7 +9,7 @@ and manages a container of office equipment objects.
 
 from abc import ABC, abstractmethod
 
-class OfficeEquipment(ABC):
+class OfficeEquipment(ABC): # pylint: disable=too-few-public-methods
     """Abstract base class for all office equipment objects."""
 
     def __init__(self, price: int, manufacturer: str):
@@ -23,7 +23,7 @@ class OfficeEquipment(ABC):
         """Return string representation of the equipment."""
 
 
-class Mouse(OfficeEquipment):
+class Mouse(OfficeEquipment): # pylint: disable=too-few-public-methods
     """Mouse device."""
 
     def __init__(self, price, manufacturer, mouse_type, buttons):
@@ -38,7 +38,7 @@ class Mouse(OfficeEquipment):
                 f"type={self.mouse_type}, buttons={self.buttons}")
 
 
-class Keyboard(OfficeEquipment):
+class Keyboard(OfficeEquipment): # pylint: disable=too-few-public-methods
     """Keyboard device."""
 
     def __init__(self, price, manufacturer, keyboard_type, connector):
@@ -53,7 +53,7 @@ class Keyboard(OfficeEquipment):
                 f"type={self.keyboard_type}, connector={self.connector}")
 
 
-class Monitor(OfficeEquipment):
+class Monitor(OfficeEquipment): # pylint: disable=too-few-public-methods
     """Monitor device."""
 
     def __init__(self, price, manufacturer, width, height):
@@ -102,14 +102,17 @@ def parse_condition(condition_str):
 
     def condition(obj):
         attr = getattr(obj, field)
+
         if operator == ">":
             return attr > int(value)
-        elif operator == "<":
+
+        if operator == "<":
             return attr < int(value)
-        elif operator == "==":
+
+        if operator == "==":
             return str(attr) == value
-        else:
-            return False
+
+        return False
 
     return condition
 
