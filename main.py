@@ -1,3 +1,12 @@
+"""
+Practice work 1.
+Program processes a file with ADD, REM and PRINT commands
+and manages a container of office equipment objects.
+
+"""
+
+
+
 from abc import ABC, abstractmethod
 
 # ---------- Базовый класс ----------
