@@ -9,8 +9,9 @@ and manages a container of office equipment objects.
 
 from abc import ABC, abstractmethod
 
-# ---------- Базовый класс ----------
 class OfficeEquipment(ABC):
+    """Abstract base class for all office equipment objects."""
+
     def __init__(self, price: int, manufacturer: str):
         self.price = price
         self.manufacturer = manufacturer
@@ -20,8 +21,9 @@ class OfficeEquipment(ABC):
         pass
 
 
-# ---------- Наследники ----------
 class Mouse(OfficeEquipment):
+    """Mouse device."""
+
     def __init__(self, price, manufacturer, mouse_type, buttons):
         super().__init__(price, manufacturer)
         self.mouse_type = mouse_type
@@ -33,6 +35,8 @@ class Mouse(OfficeEquipment):
 
 
 class Keyboard(OfficeEquipment):
+    """Keyboard device."""
+
     def __init__(self, price, manufacturer, keyboard_type, connector):
         super().__init__(price, manufacturer)
         self.keyboard_type = keyboard_type
@@ -44,6 +48,8 @@ class Keyboard(OfficeEquipment):
 
 
 class Monitor(OfficeEquipment):
+    """Monitor device."""
+
     def __init__(self, price, manufacturer, width, height):
         super().__init__(price, manufacturer)
         self.width = width
@@ -54,8 +60,9 @@ class Monitor(OfficeEquipment):
                 f"resolution={self.width}x{self.height}")
 
 
-# ---------- Контейнер ----------
 class Container:
+    """Container for storing office equipment objects."""
+
     def __init__(self):
         self.items = []
 
