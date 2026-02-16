@@ -1,0 +1,6 @@
+ADD Mouse price=1200 manufacturer=Logitech mouse_type=laser buttons=5
+ADD Keyboard price=3000 manufacturer=HP keyboard_type=membrane connector=USB
+ADD Monitor price=15000 manufacturer=Samsung width=1920 height=1080
+PRINT
+REM price > 5000
+PRINT

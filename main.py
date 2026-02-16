@@ -1,0 +1,146 @@
+from abc import ABC, abstractmethod
+
+# ---------- Базовый класс ----------
+class OfficeEquipment(ABC):
+    def __init__(self, price: int, manufacturer: str):
+        self.price = price
+        self.manufacturer = manufacturer
+
+    @abstractmethod
+    def info(self) -> str:
+        pass
+
+
+# ---------- Наследники ----------
+class Mouse(OfficeEquipment):
+    def __init__(self, price, manufacturer, mouse_type, buttons):
+        super().__init__(price, manufacturer)
+        self.mouse_type = mouse_type
+        self.buttons = buttons
+
+    def info(self):
+        return (f"Mouse | price={self.price}, manufacturer={self.manufacturer}, "
+                f"type={self.mouse_type}, buttons={self.buttons}")
+
+
+class Keyboard(OfficeEquipment):
+    def __init__(self, price, manufacturer, keyboard_type, connector):
+        super().__init__(price, manufacturer)
+        self.keyboard_type = keyboard_type
+        self.connector = connector
+
+    def info(self):
+        return (f"Keyboard | price={self.price}, manufacturer={self.manufacturer}, "
+                f"type={self.keyboard_type}, connector={self.connector}")
+
+
+class Monitor(OfficeEquipment):
+    def __init__(self, price, manufacturer, width, height):
+        super().__init__(price, manufacturer)
+        self.width = width
+        self.height = height
+
+    def info(self):
+        return (f"Monitor | price={self.price}, manufacturer={self.manufacturer}, "
+                f"resolution={self.width}x{self.height}")
+
+
+# ---------- Контейнер ----------
+class Container:
+    def __init__(self):
+        self.items = []
+
+    def add(self, item):
+        self.items.append(item)
+
+    def remove(self, condition):
+        self.items = [item for item in self.items if not condition(item)]
+
+    def print_all(self):
+        if not self.items:
+            print("Container is empty")
+        for item in self.items:
+            print(item.info())
+
+
+# ---------- Парсер условий ----------
+def parse_condition(condition_str):
+    field, operator, value = condition_str.split()
+
+    def condition(obj):
+        attr = getattr(obj, field)
+        if operator == ">":
+            return attr > int(value)
+        elif operator == "<":
+            return attr < int(value)
+        elif operator == "==":
+            return str(attr) == value
+        else:
+            return False
+
+    return condition
+
+
+# ---------- Парсер ADD ----------
+def parse_add(parts):
+    obj_type = parts[1]
+    data = {}
+
+    for part in parts[2:]:
+        key, value = part.split("=")
+        data[key] = value
+
+    if obj_type == "Mouse":
+        return Mouse(
+            price=int(data["price"]),
+            manufacturer=data["manufacturer"],
+            mouse_type=data["mouse_type"],
+            buttons=int(data["buttons"])
+        )
+
+    if obj_type == "Keyboard":
+        return Keyboard(
+            price=int(data["price"]),
+            manufacturer=data["manufacturer"],
+            keyboard_type=data["keyboard_type"],
+            connector=data["connector"]
+        )
+
+    if obj_type == "Monitor":
+        return Monitor(
+            price=int(data["price"]),
+            manufacturer=data["manufacturer"],
+            width=int(data["width"]),
+            height=int(data["height"])
+        )
+
+    raise ValueError("Unknown equipment type")
+
+
+# ---------- Обработка файла ----------
+def process_file(filename):
+    container = Container()
+
+    with open(filename, "r", encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+            if not line:
+                continue
+
+            parts = line.split()
+
+            if parts[0] == "ADD":
+                item = parse_add(parts)
+                container.add(item)
+
+            elif parts[0] == "REM":
+                condition = parse_condition(" ".join(parts[1:]))
+                container.remove(condition)
+
+            elif parts[0] == "PRINT":
+                container.print_all()
+
+
+# ---------- Точка входа ----------
+if __name__ == "__main__":
+    process_file("input.txt")
